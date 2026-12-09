@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Даниил ♥ Альбина — Большая карта года и 6 месяцев</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Press+Start+2P&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #0f162e;
+      --bg-bot: #1b2d5c;
+      --panel: #121b38;
+      --panel-light: #eef2f9;
+      --paper: #fdfaf2;
+      --ink: #1a2033;
+      --gold: #f8c537;
+      --accent: #ff5b86;
+      --mint: #4ad2ad;
+      --border: #a8bcf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Rubik', system-ui, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+    }
+
+    .pixel {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.45;
+    }
+
+    .hand {
+      font-family: 'Caveat', cursive;
+      font-size: 27px;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 12px 72px;
+    }
+
+    .window-shell {
+      background: var(--panel);
+      border: 4px solid var(--border);
+      box-shadow: 0 8px 0 #080d1e, 0 22px 48px rgba(0, 0, 0, 0.48);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(168, 188, 247, 0.3);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      box-shadow: 0 3px 0 #8a1f41;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #8a1f41;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #181e30;
+      border-color: #fff8dc;
+      box-shadow: 0 3px 0 #8f640a;
+    }
+
+    .btn.dark {
+      background: #2b3f7d;
+      box-shadow: 0 3px 0 #101730;
+    }
+
+    .btn.mint {
+      background: #218d70;
+      border-color: #c8fff0;
+      box-shadow: 0 3px 0 #0c4636;
+    }
+
+    .btn.arrow-big {
+      padding: 12px 22px;
+      font-size: 15px;
+      line-height: 1;
+      min-width: 68px;
+    }
+
+    .gift-stage {
+      text-align: center;
+      padding: 50px 16px 42px;
+    }
+
+    .gift-box-wrap {
+      position: relative;
+      width: 224px;
+      height: 186px;
+      margin: 28px auto 30px;
+      cursor: pointer;
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 32px;
+      width: 160px;
+      height: 118px;
+      background: #e63946;
+      border: 4px solid #ffffff;
+    }
+
+    .gift-cap {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      width: 184px;
+      height: 32px;
+      background: #ff4d5a;
+      border: 4px solid #ffffff;
+    }
+
+    .gift-ribbon {
+      position: absolute;
+      top: 22px;
+      left: 102px;
+      width: 20px;
+      height: 150px;
+      background: #ffd166;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #ffffff;
+    }
+
+    .gift-tag {
+      position: absolute;
+      top: 62px;
+      right: -38px;
+      background: #fff3b0;
+      color: #1b2032;
+      border: 3px solid #23283d;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.32;
+      transform: rotate(7deg);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    .left-panel {
+      background: var(--panel-light);
+      color: var(--ink);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 0 #080d1e;
+      padding: 10px;
+    }
+
+    .left-header {
+      font-size: 12px;
+      font-weight: 700;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #c6d0e2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quest-row {
+      width: 100%;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #b8c4d8;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .quest-row.active {
+      background: #fff2cc;
+      border-color: #d89b1c;
+    }
+
+    .quest-row.done {
+      background: #e6f7f1;
+    }
+
+    .quest-row.locked {
+      opacity: 0.65;
+    }
+
+    .quest-box {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #2b3348;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .quest-row.done .quest-box {
+      background: #2b9348;
+      color: #ffffff;
+      border-color: #1b5e20;
+    }
+
+    .map-frame {
+      position: relative;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 0 #080d1e;
+      background: #1a243d;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      cursor: pointer;
+    }
+
+    .map-hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: rgba(10, 16, 36, 0.78);
+      border: 2px solid rgba(168, 188, 247, 0.45);
+      font-size: 12px;
+    }
+
+    .status-pill {
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .status-pill.ready {
+      background: #2b9348;
+      color: #ffffff;
+    }
+
+    .status-pill.wait {
+      background: #3d4a75;
+      color: #ffd166;
+    }
+
+    /* Модалка смешного мини-задания */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 24, 0.78);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 0 #080d1e;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 22px;
+      text-align: center;
+    }
+
+    .funny-target-area {
+      position: relative;
+      height: 150px;
+      background: #eef4ff;
+      border: 3px solid #2b3f7d;
+      border-radius: 6px;
+      margin: 14px 0;
+      overflow: hidden;
+    }
+
+    .funny-dodge-btn {
+      position: absolute;
+      left: 38%;
+      top: 52px;
+      padding: 9px 14px;
+      background: #ff5b86;
+      color: #ffffff;
+      border: 2px solid #1a2033;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: left 0.14s ease, top 0.14s ease;
+    }
+
+    .funny-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .funny-choice-btn {
+      padding: 10px 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #2b3f7d;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .funny-choice-btn:hover {
+      background: #fff2cc;
+    }
+
+    .bottom-cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .chapter-banner-box {
+      background: linear-gradient(180deg, #1b2a58 0%, #121c3c 100%);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      max-width: 780px;
+      margin: 22px auto 14px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .stage-wrapper {
+      position: relative;
+      max-width: 840px;
+      margin: 28px auto 14px;
+      padding: 0 42px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-wrapper { padding: 0 10px; }
+    }
+
+    .side-tab {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 92px;
+      background: #ffd166;
+      color: #1a2033;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 0 #080d1e;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      z-index: 4;
+    }
+
+    .side-tab:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .side-tab.left { left: 0; }
+    .side-tab.right { right: 0; }
+
+    @media (max-width: 680px) {
+      .side-tab { display: none; }
+    }
+
+    .top-notch {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff5b86;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      padding: 4px 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      box-shadow: 0 3px 0 #080d1e;
+      z-index: 4;
+    }
+
+    .polaroid-sheet {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      padding: 26px 26px 28px;
+    }
+
+    .tape {
+      width: 112px;
+      height: 22px;
+      background: rgba(255, 223, 102, 0.9);
+      border: 2px solid rgba(150, 115, 20, 0.45);
+      margin: -36px auto 14px;
+      transform: rotate(-2deg);
+    }
+
+    .polaroid-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .polaroid-split { grid-template-columns: 1fr; }
+    }
+
+    .polaroid-frame {
+      background: #ffffff;
+      border: 2px solid #d4dae6;
+      padding: 8px 8px 18px;
+      box-shadow: 0 3px 0 rgba(27, 32, 50, 0.12);
+    }
+
+    .polaroid-frame img,
+    .polaroid-frame video {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      display: block;
+      background: #14192b;
+    }
+
+    .polaroid-caption-date {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #5b6480;
+      font-weight: 600;
+    }
+
+    .planner-box {
+      background: var(--paper);
+      color: var(--ink);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      max-width: 820px;
+      margin: 22px auto 14px;
+      padding: 22px 24px 26px;
+      position: relative;
+    }
+
+    .planner-top-banner {
+      background: #f5b624;
+      color: #1b2032;
+      border: 3px solid #1b2032;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .planner-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #556280;
+      padding: 4px 0;
+    }
+
+    .planner-day {
+      min-height: 54px;
+      background: #ffffff;
+      border: 2px solid #d4dce9;
+      padding: 4px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2b3348;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .planner-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .planner-day.marked {
+      background: #fff2cc;
+      border-color: #d89b1c;
+      cursor: pointer;
+    }
+
+    .planner-day.locked {
+      background: #f4f6fa;
+      opacity: 0.78;
+    }
+
+    .planner-thumb {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+      border: 2px solid #1b2032;
+      border-radius: 3px;
+    }
+
+    .mini-cal {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 2px solid #c8d2e4;
+      border-radius: 6px;
+      padding: 8px 10px;
+      max-width: 236px;
+      box-shadow: 0 2px 0 rgba(27, 32, 50, 0.08);
+    }
+
+    .mini-cal-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b83256;
+      margin-bottom: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+      font-size: 10px;
+      color: #2b3348;
+    }
+
+    .mini-cal-dow {
+      font-weight: 700;
+      color: #6c7896;
+      font-size: 9px;
+    }
+
+    .mini-cal-day {
+      padding: 2px 0;
+      border-radius: 3px;
+    }
+
+    .mini-cal-day.mark {
+      background: #ff5b86;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .heart-collage-box {
+      background: #05070f;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      max-width: 820px;
+      margin: 22px auto 14px;
+      padding: 24px 18px 28px;
+      text-align: center;
+    }
+
+    .heart-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      max-width: 470px;
+      margin: 18px auto 8px;
+    }
+
+    .heart-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .heart-cell.has-photo {
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .heart-cell.has-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .credits-box {
+      background: #05070f;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      max-width: 820px;
+      margin: 22px auto 14px;
+      padding: 54px 24px;
+      text-align: center;
+    }
+
+    .credits-line {
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .credits-role {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #a8bcf7;
+      margin-bottom: 6px;
+    }
+
+    .credits-names {
+      font-family: 'Caveat', cursive;
+      font-size: 36px;
+      color: #ffd166;
+    }
+
+    .final-title-top {
+      text-align: center;
+      font-size: clamp(14px, 3vw, 20px);
+      color: var(--mint);
+      margin: 6px 0 14px;
+    }
+
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #3d392e;
+      border: 3px solid #ffffff;
+      padding: 10px 14px;
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+
+    .wave-track {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 26px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .wbar {
+      width: 4px;
+      background: #d9d5c9;
+      border-radius: 1px;
+    }
+
+    .wbar.played { background: #ffd166; }
+
+    .lined-letter-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 0 #080d1e;
+      max-width: 760px;
+      margin: 0 auto 16px;
+      padding: 20px 26px 28px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(120, 145, 205, 0.45) 31px,
+        rgba(120, 145, 205, 0.45) 33px
+      );
+    }
+
+    .letter-text-flow {
+      white-space: pre-line;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app">
+    <div class="window-shell">
+      <div class="top-bar">
+        <div class="pixel" style="font-size: 10px; color: var(--gold);">
+          ДАНИИЛ ♥ АЛЬБИНА · ЛЕТО-ОСЕНЬ-ЗИМА &amp; 6M
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn dark" id="bgm-btn" onclick="toggleBgm()">8-BIT: ВКЛ</button>
+          <button class="btn dark" onclick="showView('gift')">ПОДАРОК</button>
+          <button class="btn dark" onclick="showView('map')">КАРТА</button>
+          <button class="btn gold" onclick="openPlannerView(reachedChestIdx)">КАЛЕНДАРЬ</button>
+          <button class="btn mint" onclick="openFinalView()">ФИНАЛ</button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН ПОДАРКА -->
+      <div id="view-gift" class="gift-stage">
+        <div class="pixel" style="font-size: 13px; color: var(--gold);">ОТКРОЙ ПОДАРОК</div>
+        <div class="gift-box-wrap" onclick="startJourney()">
+          <div class="gift-cap"></div>
+          <div class="gift-base"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-tag">Для<br>Альбины<br>от Даниила</div>
+        </div>
+        <button class="btn gold" onclick="startJourney()">НАЖМИ НА ПОДАРОК</button>
+      </div>
+
+      <!-- ЭКРАН БОЛЬШОЙ КАРТЫ -->
+      <div id="view-map" style="display: none;">
+        <div class="game-layout">
+          <div class="left-panel">
+            <div class="left-header">
+              <span>Квесты: Даниил и Альбина</span>
+              <span id="quest-counter">0/9</span>
+            </div>
+            <div id="quest-list"></div>
+          </div>
+
+          <div class="map-frame">
+            <canvas id="game-canvas" width="1080" height="620"></canvas>
+          </div>
+        </div>
+
+        <div class="map-hud-bar">
+          <div>
+            <strong style="color: #ffd166;">Зона:</strong>
+            <span id="hud-zone-label">ЛЕТО — зелёные луга и солнце</span>
+          </div>
+          <div>
+            <strong style="color: #90e0ef;">Даниил:</strong> WASD ·
+            <strong style="color: #ff8fab;">Альбина:</strong> Стрелки (↑↓←→) · Через воду — только по ровным мостикам!
+          </div>
+          <span class="status-pill wait" id="chest-proximity-pill">Подойдите вдвоём к сундуку</span>
+        </div>
+
+        <div class="bottom-cta-row">
+          <button class="btn dark arrow-big" onclick="stepChapter(-1)" title="Назад">←</button>
+          <button class="btn gold" id="main-action-btn" onclick="handleMainMapAction()">▶ ДОЙДИТЕ ВДВОЁМ ДО СУНДУКА</button>
+          <button class="btn dark arrow-big" onclick="stepChapter(1)" title="Вперёд">→</button>
+        </div>
+      </div>
+
+      <!-- ЗАСТАВКА ГЛАВЫ -->
+      <div id="view-banner" style="display: none;">
+        <div class="chapter-banner-box">
+          <div class="pixel" id="banner-chapter-num" style="font-size: 11px; color: #ffd166; margin-bottom: 10px;">ГЛАВА 1</div>
+          <div class="pixel" id="banner-month-title" style="font-size: 22px; color: #ffffff; margin-bottom: 12px;">ИЮНЬ</div>
+          <div class="hand" id="banner-subtitle" style="font-size: 26px; color: #d8e4ff;">С этого вечера всё началось</div>
+        </div>
+        <div class="bottom-cta-row">
+          <button class="btn dark arrow-big" onclick="showView('map')">←</button>
+          <button class="btn gold" onclick="enterChapterFromBanner()">ОТКРЫТЬ КАЛЕНДАРЬ И ФОТО ▶</button>
+          <button class="btn mint" onclick="openChapter(currentIdx)">СРАЗУ К ФОТО ▶</button>
+        </div>
+      </div>
+
+      <!-- КАЛЕНДАРЬ МЕСЯЦА -->
+      <div id="view-planner" style="display: none;">
+        <div class="planner-box">
+          <div class="planner-top-banner">
+            <div>
+              <div class="pixel" id="planner-month-heading" style="font-size: 13px;">ИЮНЬ 2026</div>
+              <div class="hand" id="planner-month-quote" style="font-size: 22px; margin-top: 4px;">Наши памятные дни</div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn dark" onclick="switchPlannerMonth(-1)">◀ МЕСЯЦ</button>
+              <button class="btn dark" onclick="switchPlannerMonth(1)">МЕСЯЦ ▶</button>
+            </div>
+          </div>
+
+          <div class="planner-grid" id="planner-grid"></div>
+        </div>
+
+        <div class="bottom-cta-row">
+          <button class="btn dark arrow-big" onclick="showView('map')">←</button>
+          <button class="btn dark" onclick="showView('map')">НА КАРТУ</button>
+          <button class="btn gold" onclick="openChapter(currentIdx)">К ВОСПОМИНАНИЮ ▶</button>
+        </div>
+      </div>
+
+      <!-- ЭТАП: переход к следующему этапу разрешён ТОЛЬКО после того, как подошли к следующему сундуку на карте -->
+      <div id="view-chapter" style="display: none;">
+        <div class="stage-wrapper">
+          <button class="side-tab left" onclick="chapterNav(-1)" title="На карту">←</button>
+          <button class="side-tab right" id="side-next-btn" onclick="chapterNav(1)" title="Следующий этап">→</button>
+
+          <div class="polaroid-sheet">
+            <div class="top-notch" id="ch-badge">ЭТАП 1 / 9</div>
+            <div class="tape"></div>
+            <div class="polaroid-split">
+              <div class="polaroid-frame" id="ch-media-wrap"></div>
+              <div>
+                <div class="hand" id="ch-text-label"></div>
+                <div class="polaroid-caption-date" id="ch-date-label"></div>
+                <div class="mini-cal" id="ch-mini-cal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-cta-row">
+          <button class="btn dark arrow-big" onclick="showView('map')">←</button>
+          <button class="btn gold" onclick="showView('map')">НА КАРТУ (ИДТИ К СУНДУКУ)</button>
+          <button class="btn mint" id="ch-next-btn" onclick="nextFromChapter()">ДАЛЬШЕ ▶</button>
+        </div>
+      </div>
+
+      <!-- КОЛЛАЖ-СЕРДЦЕ -->
+      <div id="view-heart" style="display: none;">
+        <div class="heart-collage-box">
+          <div class="pixel" style="font-size: 13px; color: var(--gold);">НАШИ ПОЛГОДА В ОДНОМ СЕРДЦЕ</div>
+          <div class="heart-grid" id="heart-grid"></div>
+        </div>
+        <div class="bottom-cta-row">
+          <button class="btn dark arrow-big" onclick="showView('map')">←</button>
+          <button class="btn gold" onclick="openFinalView()">ОТКРЫТЬ ПИСЬМО ▶</button>
+          <button class="btn mint" onclick="showView('credits')">ТИТРЫ ▶</button>
+        </div>
+      </div>
+
+      <!-- ФИНАЛ -->
+      <div id="view-final" style="display: none;">
+        <h2 class="final-title-top pixel">С полугодом и Новым годом, Альбина!</h2>
+
+        <div class="voice-bar">
+          <button class="btn gold" id="final-audio-btn" onclick="toggleFinalAudio()">▶ ТРЕК (0:12)</button>
+          <div class="wave-track" id="wave-track"></div>
+          <span class="pixel" style="font-size: 9px; color: #ffd166;">0:12 – 0:50</span>
+        </div>
+
+        <div class="lined-letter-card">
+          <div class="hand letter-text-flow" id="final-letter-flow"></div>
+        </div>
+
+        <div class="bottom-cta-row">
+          <button class="btn gold arrow-big" onclick="restartFinalAudio()">↻</button>
+          <button class="btn gold" onclick="restartFinalAudio()">ЗАНОВО (0:12)</button>
+          <button class="btn mint" onclick="showView('credits')">ФИНАЛЬНЫЕ ТИТРЫ ▶</button>
+          <button class="btn dark" onclick="showView('map')">НА КАРТУ</button>
+        </div>
+      </div>
+
+      <!-- ТИТРЫ -->
+      <div id="view-credits" style="display: none;">
+        <div class="credits-box">
+          <div class="credits-line">
+            <div class="pixel credits-role">В ГЛАВНЫХ РОЛЯХ</div>
+            <div class="credits-names">Альбина &amp; Даниил</div>
+          </div>
+          <div class="credits-line">
+            <div class="pixel credits-role">ИСТОРИЯ</div>
+            <div class="credits-names">6 месяцев вместе · 2026</div>
+          </div>
+          <div class="credits-line">
+            <div class="pixel credits-role">С ЛЮБОВЬЮ</div>
+            <div class="credits-names">С полугодом и с Новым годом! ❤️</div>
+          </div>
+        </div>
+
+        <div class="bottom-cta-row">
+          <button class="btn gold" onclick="showView('gift')">С НАЧАЛА</button>
+          <button class="btn dark" onclick="showView('map')">НА КАРТУ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО СМЕШНОГО МИНИ-ЗАДАНИЯ -->
+  <div class="modal-backdrop" id="funny-modal">
+    <div class="modal-card">
+      <div class="pixel" style="font-size: 10px; color: #b83256; margin-bottom: 6px;" id="funny-tag">МИНИ-ЗАДАНИЕ</div>
+      <div class="hand" style="font-size: 25px; font-weight: 700;" id="funny-title">Сундук сам открываться не хочет!</div>
+      <div id="funny-body"></div>
+      <div id="funny-feedback" style="min-height: 22px; font-weight: 700; color: #218d70; margin-top: 8px;"></div>
+      <div style="margin-top: 12px;">
+        <button class="btn dark" onclick="closeFunnyModal()">ПОЗЖЕ</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="final-audio" src="final-song.mp3" preload="auto"></audio>
+
+  <script>
+    const MAP_W = 1080;
+    const MAP_H = 620;
+
+    // Ровная вертикальная река без изгибов (x от 375 до 447), чтобы мостики лежали строго ровно
+    const RIVER = { x: 375, w: 72 };
+    // Пруд в осени
+    const POND = { cx: 655, cy: 235, rx: 68, ry: 44 };
+
+    // Большие ровные мостики, полностью перекрывающие воду с запасом по берегам
+    const BRIDGES = [
+      { id: "river_top", x: 362, y: 122, w: 98, h: 48, axis: "h" },
+      { id: "river_bot", x: 362, y: 442, w: 98, h: 48, axis: "h" },
+      { id: "pond_bridge", x: 639, y: 182, w: 32, h: 106, axis: "v" }
+    ];
+
+    const QUESTS = [
+      { idx: 0, x: 130, y: 146, zone: "Лето · Солнечный луг", chapterNum: "ГЛАВА 1", monthUpper: "ИЮНЬ", quote: "С этого вечера всё началось", label: "14 июня · Встреча", date: "14 июня, воскресенье", monthKey: "2026-06", days: [14], title: "Случайная встреча", type: "image", src: "meet.jpg", note: "14 июня мы случайно разговорились в одной компании — и с этого вечера всё началось.", funnyType: "dodge" },
+      { idx: 1, x: 245, y: 225, zone: "Лето · Цветочная поляна", chapterNum: "ГЛАВА 2", monthUpper: "ИЮНЬ", quote: "Наши первые ночные сообщения", label: "14 июня · 02:52", date: "14 июня · 02:52", monthKey: "2026-06", days: [14], title: "Первая переписка", type: "image", src: "chat-june.png", note: "«спишь? / свои программистические схемы» — наши первые ночные сообщения.", funnyType: "quiz", qText: "Что я ответил в 02:52 на «спишь?»?", opts: ["«свои программистические схемы»", "«уже вижу десятый сон»", "«пеку блины»", "«улетел на Марс»"], ans: 0 },
+      { idx: 2, x: 325, y: 146, zone: "Лето · Берег реки", chapterNum: "ГЛАВА 3", monthUpper: "ИЮЛЬ", quote: "Лето, друзья и первый шаг навстречу", label: "5 июля · Природа", date: "5 июля, воскресенье", monthKey: "2026-07", days: [5], title: "На природе", type: "video", src: "nature.mp4", note: "5 июля поехали с друзьями на природу отдохнуть, и я предложил тебе встречаться!", funnyType: "dodge" },
+      { idx: 3, x: 495, y: 146, zone: "Осень · Золотая аллея", chapterNum: "ГЛАВА 4", monthUpper: "ИЮЛЬ", quote: "Первое мини-свидание на льду", label: "10 июля · Каток", date: "10 июля, пятница", monthKey: "2026-07", days: [10], title: "Ледовый дворец", type: "video", src: "rink.mp4", note: "10 июля — каток в ледовом дворце. Наше первое мини-свидание на льду.", funnyType: "quiz", qText: "Главное правило на льду в этот день?", opts: ["Держаться за руки и не падать", "Делать тройной тулуп без коньков", "Кататься на санках по траве", "Искать грибы под льдом"], ans: 0 },
+      { idx: 4, x: 555, y: 315, zone: "Осень · Листопадный сквер", chapterNum: "ГЛАВА 5", monthUpper: "ИЮЛЬ", quote: "Целые дни вместе в гостях", label: "22–27 июля · Гости", date: "22–27 июля", monthKey: "2026-07", days: [22, 23, 24, 25, 26, 27], title: "Приезд в гости", type: "image", src: "visit.jpg", note: "С 22 по 27 июля ты приехала ко мне — целые дни вместе и тёплые моменты.", funnyType: "dodge" },
+      { idx: 5, x: 655, y: 146, zone: "Осень · Северный мостик", chapterNum: "ГЛАВА 6", monthUpper: "АВГУСТ", quote: "Летние шутки, прогулки и фишки", label: "Август · Лето", date: "Август", monthKey: "2026-08", days: [12, 18], title: "Летние дни и фишки", type: "image", src: "ch8.jpg", note: "Август — наши шутки, прогулки и особое настроение рядом друг с другом.", funnyType: "quiz", qText: "Сколько у нас смешных фишек за эти полгода?", opts: ["Бесконечность + 1 сверху", "Ровно полтора штуки", "Ни одной (мы серьёзные роботы)", "Только по вторникам"], ans: 0 },
+      { idx: 6, x: 525, y: 466, zone: "Осень · Южный парк", chapterNum: "ГЛАВА 7", monthUpper: "АВГУСТ", quote: "Тёплые слова в переписке", label: "25 авг · Переписка", date: "25 августа", monthKey: "2026-08", days: [25], title: "Августовская переписка", type: "image", src: "chat-aug.png", note: "«люблю тебя реал сильно» — переписка 25 августа.", funnyType: "dodge" },
+      { idx: 7, x: 765, y: 466, zone: "Зима · Снежный городок", chapterNum: "ГЛАВА 8", monthUpper: "АВГУСТ", quote: "Поездка с моими родителями в Ижевск", label: "30 авг · Зоопарк", date: "30 августа, воскресенье", monthKey: "2026-08", days: [30], title: "Зоопарк в Ижевске", type: "image", src: "zoo.jpg", note: "30 августа ездили с моими родителями в зоопарк в Ижевске!", funnyType: "quiz", qText: "Куда мы поехали с моими родителями 30 августа?", opts: ["В зоопарк в Ижевске", "На Луну на воздушном шаре", "В подводную пещеру", "В гости к Деду Морозу"], ans: 0 },
+      { idx: 8, x: 925, y: 245, zone: "Зима · Ёлочная площадь", chapterNum: "ГЛАВА 9", monthUpper: "ДЕКАБРЬ", quote: "Полгода и встреча Нового года", label: "Полгода + Новый год", date: "Декабрь · Полгода и Новый год", monthKey: "2026-12", days: [14, 31], title: "Последний подарок", type: "image", src: "ch9-funny.jpg", note: "От лета до зимы прошло полгода — впереди Новый год. Открываем подарок!", funnyType: "dodge" }
+    ];
+
+    const PLANNER_MONTHS = [
+      { key: "2026-06", year: 2026, m0: 5, title: "ИЮНЬ 2026", quote: "С 14 июня началась наша история", marks: { 14: { qIdx: 0, thumb: "meet.jpg" } } },
+      { key: "2026-07", year: 2026, m0: 6, title: "ИЮЛЬ 2026", quote: "Природа, каток и гости в июле", marks: { 5: { qIdx: 2, thumb: "visit.jpg" }, 10: { qIdx: 3, thumb: "visit.jpg" }, 22: { qIdx: 4, thumb: "visit.jpg" }, 25: { qIdx: 4, thumb: "visit.jpg" }, 27: { qIdx: 4, thumb: "visit.jpg" } } },
+      { key: "2026-08", year: 2026, m0: 7, title: "АВГУСТ 2026", quote: "Лето, переписка и зоопарк в Ижевске", marks: { 18: { qIdx: 5, thumb: "ch8.jpg" }, 25: { qIdx: 6, thumb: "chat-aug.png" }, 30: { qIdx: 7, thumb: "zoo.jpg" } } },
+      { key: "2026-12", year: 2026, m0: 11, title: "ДЕКАБРЬ 2026", quote: "Полгода вместе и Новый год", marks: { 14: { qIdx: 8, thumb: "ch9-funny.jpg" }, 31: { qIdx: 8, thumb: "ch9-funny.jpg" } } }
+    ];
+
+    const FINAL_LETTER = `Альбина,
+я тысячу раз садился писать это письмо и тысячу раз стирал. Вслух такое не скажу, ты же знаешь. Поэтому напишу хоть тут.
+
+Спасибо тебе за эти полгода вместе — с 14 июня, когда мы случайно разговорились в компании, через 5 июля на природе, каток 10 июля, неделю с 22 по 27 июля и поездку 30 августа с моими родителями в зоопарк в Ижевске.
+
+Спасибо за твои сообщения, смех, тепло и за то, что рядом с тобой я чувствую себя по-настоящему счастливым. Пусть этот Новый год принесёт нам ещё больше ярких моментов.
+
+Я тебя очень люблю. С полугодом и с Новым годом! ❤️
+— Даниил`;
+
+    const SONG_START = 12;
+    const SONG_END = 50;
+
+    function isOnBridge(px, py) {
+      return BRIDGES.some(b => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h);
+    }
+
+    function isWater(px, py) {
+      if (isOnBridge(px, py)) return false;
+      if (px >= RIVER.x && px <= RIVER.x + RIVER.w && py >= 0 && py <= MAP_H) {
+        return true;
+      }
+      const dx = (px - POND.cx) / POND.rx;
+      const dy = (py - POND.cy) / POND.ry;
+      if (dx * dx + dy * dy <= 1.0) return true;
+      return false;
+    }
+
+    let currentIdx = 0;
+    // До какого сундука реально дошли на карте
+    let reachedChestIdx = 0;
+    let plannerMonthIdx = 0;
+    let doneSet = new Set();
+    let giftUnlocked = false;
+
+    let danilX = QUESTS[0].x - 18;
+    let danilY = QUESTS[0].y + 8;
+    let albinaX = QUESTS[0].x + 18;
+    let albinaY = QUESTS[0].y + 8;
+
+    let frameTick = 0;
+    const keysDown = new Set();
+    let pendingModalQuestIdx = null;
+    let dodgeHits = 0;
+
+    const butterflies = [
+      { bx: 195, by: 120, phase: 0.2, color: "#ffd166" },
+      { bx: 280, by: 265, phase: 1.9, color: "#ff8fab" },
+      { bx: 530, by: 105, phase: 3.3, color: "#90e0ef" },
+      { bx: 845, by: 120, phase: 4.8, color: "#ffd166" }
+    ];
+
+    const mapFlakes = Array.from({ length: 45 }, (_, i) => ({
+      x: 735 + ((i * 79) % 335),
+      y: (i * 47) % MAP_H,
+      s: 0.55 + (i % 4) * 0.25,
+      r: i % 2 === 0 ? 2 : 3
+    }));
+
+    function showView(name) {
+      if (name !== "final") stopFinalAudio();
+      ["gift", "map", "banner", "planner", "chapter", "heart", "final", "credits"].forEach(v => {
+        document.getElementById("view-" + v).style.display = v === name ? "block" : "none";
+      });
+      if (name === "map") {
+        renderQuests();
+        updateStageLockUi();
+      }
+      if (name === "heart") renderHeartCollage();
+    }
+
+    function startJourney() {
+      initBgm();
+      currentIdx = 0;
+      reachedChestIdx = 0;
+      giftUnlocked = false;
+      danilX = QUESTS[0].x - 18;
+      danilY = QUESTS[0].y + 8;
+      albinaX = QUESTS[0].x + 18;
+      albinaY = QUESTS[0].y + 8;
+      showView("map");
+    }
+
+    // Следующий этап можно открыть ТОЛЬКО после того, как подошли к следующему сундуку на карте
+    function canGoToNextStage() {
+      if (currentIdx === QUESTS.length - 1) return true;
+      return reachedChestIdx > currentIdx;
+    }
+
+    function updateStageLockUi() {
+      const nextBtn = document.getElementById("ch-next-btn");
+      const sideNext = document.getElementById("side-next-btn");
+      if (!nextBtn) return;
+
+      if (currentIdx === QUESTS.length - 1) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "К СЕРДЦУ И ПИСЬМУ ▶";
+        if (sideNext) sideNext.disabled = false;
+        return;
+      }
+
+      const unlocked = reachedChestIdx > currentIdx;
+      nextBtn.disabled = !unlocked;
+      if (sideNext) sideNext.disabled = !unlocked;
+      nextBtn.textContent = unlocked
+        ? "СЛЕДУЮЩИЙ СУНДУК ДОСТИГНУТ ▶"
+        : "СНАЧАЛА ДОЙДИТЕ ДО СЛЕДУЮЩЕГО СУНДУКА";
+    }
+
+    function openChapterBanner(idx) {
+      currentIdx = idx;
+      const q = QUESTS[idx];
+      document.getElementById("banner-chapter-num").textContent = q.chapterNum;
+      document.getElementById("banner-month-title").textContent = q.monthUpper;
+      document.getElementById("banner-subtitle").textContent = q.quote;
+      showView("banner");
+    }
+
+    function enterChapterFromBanner() {
+      const q = QUESTS[currentIdx];
+      const mIdx = PLANNER_MONTHS.findIndex(m => m.key === q.monthKey);
+      openPlannerView(mIdx >= 0 ? mIdx : 0);
+    }
+
+    function openPlannerView(mIdx) {
+      if (typeof mIdx === "number") {
+        if (mIdx >= 0 && mIdx < QUESTS.length) {
+          const byQuest = PLANNER_MONTHS.findIndex(m => m.key === QUESTS[mIdx].monthKey);
+          plannerMonthIdx = byQuest >= 0 ? byQuest : 0;
+        } else {
+          plannerMonthIdx = ((mIdx % PLANNER_MONTHS.length) + PLANNER_MONTHS.length) % PLANNER_MONTHS.length;
+        }
+      }
+      const pm = PLANNER_MONTHS[plannerMonthIdx];
+      document.getElementById("planner-month-heading").textContent = pm.title;
+      document.getElementById("planner-month-quote").textContent = pm.quote;
+
+      const dows = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"];
+      const firstDay = new Date(pm.year, pm.m0, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(pm.year, pm.m0 + 1, 0).getDate();
+
+      let html = dows.map(d => `<div class="planner-dow">${d}</div>`).join("");
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="planner-day empty"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mark = pm.marks[day];
+        if (mark) {
+          const unlocked = mark.qIdx <= reachedChestIdx;
+          html += `
+            <div class="planner-day marked${unlocked ? "" : " locked"}" onclick="${unlocked ? `openChapter(${mark.qIdx})` : `showView('map')`}" title="${unlocked ? QUESTS[mark.qIdx].label : "Сначала дойдите до сундука на карте"}">
+              <span>${day}</span>
+              <img class="planner-thumb" src="${mark.thumb}" alt="" />
+              <span style="font-size: 9px; color: #7a4f00;">${unlocked ? "★" : "🔒"}</span>
+            </div>
+          `;
+        } else {
+          html += `<div class="planner-day"><span>${day}</span></div>`;
+        }
+      }
+      document.getElementById("planner-grid").innerHTML = html;
+      showView("planner");
+    }
+
+    function switchPlannerMonth(delta) {
+      openPlannerView(plannerMonthIdx + delta);
+    }
+
+    function renderMiniCalendarForQuest(q) {
+      const [yStr, mStr] = q.monthKey.split("-");
+      const y = Number(yStr);
+      const m0 = Number(mStr) - 1;
+      const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+      const dows = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+      const firstDay = new Date(y, m0, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m0 + 1, 0).getDate();
+
+      let cells = dows.map(d => `<div class="mini-cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < startOffset; i++) cells += `<div class="mini-cal-day"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mark = q.days.includes(day) ? " mark" : "";
+        cells += `<div class="mini-cal-day${mark}">${day}</div>`;
+      }
+
+      document.getElementById("ch-mini-cal").innerHTML = `
+        <div class="mini-cal-head">${monthNames[m0]} ${y}</div>
+        <div class="mini-cal-grid">${cells}</div>
+      `;
+    }
+
+    function renderHeartCollage() {
+      const pattern = [
+        [0,1,1,0,0,0,1,1,0],
+        [1,1,1,1,0,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1],
+        [0,1,1,1,1,1,1,1,0],
+        [0,0,1,1,1,1,1,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,0,1,0,0,0,0]
+      ];
+      const photos = ["meet.jpg", "chat-june.png", "visit.jpg", "ch8.jpg", "chat-aug.png", "zoo.jpg", "ch9-funny.jpg"];
+      let pIdx = 0;
+      let html = "";
+      for (let r = 0; r < pattern.length; r++) {
+        for (let c = 0; c < pattern[r].length; c++) {
+          if (pattern[r][c] === 1) {
+            const src = photos[pIdx % photos.length];
+            pIdx++;
+            html += `<div class="heart-cell has-photo"><img src="${src}" alt="" /></div>`;
+          } else {
+            html += `<div class="heart-cell"></div>`;
+          }
+        }
+      }
+      document.getElementById("heart-grid").innerHTML = html;
+    }
+
+    function areBothNearQuest(q) {
+      const dDanil = Math.hypot(danilX - q.x, danilY - q.y);
+      const dAlbina = Math.hypot(albinaX - q.x, albinaY - q.y);
+      return dDanil <= 66 && dAlbina <= 66;
+    }
+
+    function renderQuests() {
+      const list = document.getElementById("quest-list");
+      list.innerHTML = "";
+      document.getElementById("quest-counter").textContent = `${doneSet.size}/${QUESTS.length}`;
+
+      QUESTS.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quest-row";
+        if (i === currentIdx) btn.classList.add("active");
+        if (doneSet.has(i)) btn.classList.add("done");
+        if (i > reachedChestIdx) btn.classList.add("locked");
+        btn.innerHTML = `<span>${q.label}</span><span class="quest-box">${doneSet.has(i) ? "✓" : (i > reachedChestIdx ? "🔒" : "")}</span>`;
+        btn.onclick = () => {
+          initBgm();
+          currentIdx = i;
+          renderQuests();
+          updateProximityUi();
+        };
+        list.appendChild(btn);
+      });
+
+      updateProximityUi();
+    }
+
+    function updateProximityUi() {
+      const pill = document.getElementById("chest-proximity-pill");
+      const actionBtn = document.getElementById("main-action-btn");
+      if (!pill || !actionBtn) return;
+
+      if (giftUnlocked) {
+        pill.textContent = "Финал открыт!";
+        pill.className = "status-pill ready";
+        actionBtn.textContent = "▶ ОТКРЫТЬ СЕРДЦЕ И ПИСЬМО";
+        return;
+      }
+
+      const q = QUESTS[currentIdx];
+      const near = areBothNearQuest(q);
+      if (near) {
+        pill.textContent = "Оба рядом с сундуком!";
+        pill.className = "status-pill ready";
+        actionBtn.textContent = `▶ ОТКРЫТЬ СУНДУК: ${q.label.toUpperCase()}`;
+      } else {
+        pill.textContent = "Дойдите вдвоём до сундука";
+        pill.className = "status-pill wait";
+        actionBtn.textContent = `▶ ДОЙДИТЕ ВДВОЁМ ДО: ${q.label.toUpperCase()}`;
+      }
+    }
+
+    function stepChapter(delta) {
+      initBgm();
+      const next = currentIdx + delta;
+      if (next < 0) return;
+      if (next > reachedChestIdx) return;
+      if (next >= QUESTS.length) {
+        giftUnlocked = true;
+        renderQuests();
+        return;
+      }
+      currentIdx = next;
+      renderQuests();
+    }
+
+    function chapterNav(delta) {
+      initBgm();
+      if (delta < 0) {
+        showView("map");
+        return;
+      }
+      if (!canGoToNextStage()) {
+        showView("map");
+        return;
+      }
+      const next = currentIdx + 1;
+      if (next >= QUESTS.length) {
+        giftUnlocked = true;
+        showView("heart");
+        return;
+      }
+      openChapterBanner(next);
+    }
+
+    function handleMainMapAction() {
+      initBgm();
+      if (giftUnlocked) {
+        showView("heart");
+        return;
+      }
+      const q = QUESTS[currentIdx];
+      if (areBothNearQuest(q)) {
+        openFunnyMiniGame(currentIdx);
+      } else {
+        const pill = document.getElementById("chest-proximity-pill");
+        if (pill) {
+          pill.textContent = "Подойдите оба к сундуку (Даниил: WASD, Альбина: Стрелки)";
+          pill.className = "status-pill wait";
+        }
+      }
+    }
+
+    function openFunnyMiniGame(idx) {
+      pendingModalQuestIdx = idx;
+      dodgeHits = 0;
+      const q = QUESTS[idx];
+      const modal = document.getElementById("funny-modal");
+      const body = document.getElementById("funny-body");
+      const fb = document.getElementById("funny-feedback");
+      fb.textContent = "";
+
+      if (q.funnyType === "dodge") {
+        document.getElementById("funny-tag").textContent = "СМЕШНОЙ СУНДУК · ПОЙМАЙ КНОПКУ";
+        document.getElementById("funny-title").textContent = "Сундук застеснялся! Нажми «Открыть» 2 раза";
+        body.innerHTML = `
+          <div class="funny-target-area" id="dodge-arena">
+            <button class="funny-dodge-btn" id="dodge-btn" onmouseover="moveDodgeBtn()" onclick="hitDodgeBtn()">ОТКРЫТЬ СУНДУК</button>
+          </div>
+        `;
+      } else {
+        document.getElementById("funny-tag").textContent = "СМЕШНОЙ ТЕСТ НА ПАМЯТЬ";
+        document.getElementById("funny-title").textContent = q.qText;
+        body.innerHTML = `
+          <div class="funny-choice-grid">
+            ${q.opts.map((opt, oi) => `<button class="funny-choice-btn" onclick="checkFunnyQuiz(${oi}, ${q.ans})">${opt}</button>`).join("")}
+          </div>
+        `;
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function moveDodgeBtn() {
+      const arena = document.getElementById("dodge-arena");
+      const btn = document.getElementById("dodge-btn");
+      if (!arena || !btn || dodgeHits >= 2) return;
+      const maxX = Math.max(10, arena.clientWidth - btn.offsetWidth - 12);
+      const maxY = Math.max(10, arena.clientHeight - btn.offsetHeight - 12);
+      btn.style.left = Math.round(Math.random() * maxX) + "px";
+      btn.style.top = Math.round(Math.random() * maxY) + "px";
+    }
+
+    function hitDodgeBtn() {
+      dodgeHits++;
+      const fb = document.getElementById("funny-feedback");
+      if (dodgeHits < 2) {
+        fb.textContent = "Ха-ха, почти! Ещё один клик!";
+        moveDodgeBtn();
+      } else {
+        fb.textContent = "Поймали! Открываем главу!";
+        setTimeout(() => {
+          const idx = pendingModalQuestIdx;
+          closeFunnyModal();
+          if (idx !== null) openChapterBanner(idx);
+        }, 420);
+      }
+    }
+
+    function checkFunnyQuiz(chosen, ans) {
+      const fb = document.getElementById("funny-feedback");
+      if (chosen === ans) {
+        fb.textContent = "В точку! Сундук открыт!";
+        setTimeout(() => {
+          const idx = pendingModalQuestIdx;
+          closeFunnyModal();
+          if (idx !== null) openChapterBanner(idx);
+        }, 420);
+      } else {
+        fb.textContent = "Не-а, это явно выдумка! Попробуй ещё вариант 😄";
+      }
+    }
+
+    function closeFunnyModal() {
+      document.getElementById("funny-modal").style.display = "none";
+      pendingModalQuestIdx = null;
+    }
+
+    function openChapter(idx) {
+      currentIdx = idx;
+      doneSet.add(idx);
+      if (idx === QUESTS.length - 1) {
+        giftUnlocked = true;
+      }
+
+      const q = QUESTS[idx];
+      document.getElementById("ch-badge").textContent = `ЭТАП ${idx + 1} / ${QUESTS.length}`;
+      document.getElementById("ch-text-label").textContent = q.note;
+      document.getElementById("ch-date-label").textContent = q.date;
+      renderMiniCalendarForQuest(q);
+
+      const wrap = document.getElementById("ch-media-wrap");
+      wrap.innerHTML = "";
+      if (q.type === "video") {
+        const v = document.createElement("video");
+        v.src = q.src;
+        v.controls = true;
+        v.autoplay = true;
+        v.loop = true;
+        v.muted = true;
+        v.playsInline = true;
+        wrap.appendChild(v);
+      } else {
+        const img = document.createElement("img");
+        img.src = q.src;
+        img.alt = q.title;
+        wrap.appendChild(img);
+      }
+
+      updateStageLockUi();
+      showView("chapter");
+    }
+
+    function nextFromChapter() {
+      if (currentIdx === QUESTS.length - 1) {
+        giftUnlocked = true;
+        showView("heart");
+        return;
+      }
+      if (!canGoToNextStage()) return;
+      currentIdx++;
+      openChapterBanner(currentIdx);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
+        if (document.getElementById("view-map").style.display === "block" && document.getElementById("funny-modal").style.display !== "flex") {
+          e.preventDefault();
+          keysDown.add(k);
+        }
+      } else if (e.key === "Enter" && document.getElementById("view-map").style.display === "block") {
+        handleMainMapAction();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keysDown.delete(e.key.toLowerCase());
+    });
+
+    const DANIL_PAL = { H: "#8d6342", S: "#f2c6a0", E: "#1e2a24", W: "#f5f2eb", P: "#252a3d" };
+    const ALBINA_PAL = { H: "#231822", S: "#f5ccb0", E: "#29161e", T: "#7c1d30", J: "#5878a8" };
+    const BOY_A = ["..HHHHH..",".HHHHHHH.","HHHHHHHHH","HH.SSS.HH","..SE.ES..","...SSS...",".WWWWWWW.","WWWW.WWWW",".WW.W.WW.","...PPP...","..PP..PP.",".PP....PP"];
+    const BOY_B = ["..HHHHH..",".HHHHHHH.","HHHHHHHHH","HH.SSS.HH","..SE.ES..","...SSS...",".WWWWWWW.","WWWW.WWWW",".WW.W.WW.","...PPP...","...PPPP..","....PP..."];
+    const GIRL_A = ["..HHHHH..",".HHHHHHH.","HHHHHHHHH","HH.SSS.HH","HHSE.ESH.","HH.SSS.HH","HH.TTT.HH","H.TTTTT.H","HH.TTT.HH","...JJJ...","..JJ..JJ.",".JJ....JJ"];
+    const GIRL_B = ["..HHHHH..",".HHHHHHH.","HHHHHHHHH","HH.SSS.HH","HHSE.ESH.","HH.SSS.HH","HH.TTT.HH","H.TTTTT.H","HH.TTT.HH","...JJJ...","...JJJJ..","....JJ..."];
+
+    function drawPine(ctx, x, y, s = 1, snowy = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#5c3c22";
+      ctx.fillRect(11, 34, 6, 10);
+      ctx.fillStyle = "#2b6e44";
+      ctx.fillRect(0, 22, 28, 12);
+      ctx.fillRect(4, 11, 20, 12);
+      ctx.fillRect(8, 2, 12, 10);
+      if (snowy) {
+        ctx.fillStyle = "#eef6ff";
+        ctx.fillRect(8, 2, 12, 3);
+        ctx.fillRect(4, 11, 20, 3);
+      }
+      ctx.restore();
+    }
+
+    function drawAutumnTree(ctx, x, y, tick, color = "#e07a22") {
+      const sway = Math.sin(tick * 0.04 + x * 0.02) * 1.5;
+      ctx.fillStyle = "#6e472b";
+      ctx.fillRect(x + 12, y + 24, 8, 20);
+      ctx.fillStyle = color;
+      ctx.fillRect(x + sway, y + 4, 32, 16);
+      ctx.fillRect(x - 4 + sway, y + 12, 40, 12);
+      ctx.fillStyle = "#f4a226";
+      ctx.fillRect(x + 6 + sway, y + 8, 10, 8);
+    }
+
+    function drawHouse(ctx, x, y, roof = "#457b9d") {
+      ctx.fillStyle = "#f4efe4";
+      ctx.fillRect(x, y + 18, 48, 28);
+      ctx.fillStyle = roof;
+      ctx.fillRect(x - 3, y + 8, 54, 12);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x - 3, y + 6, 54, 4);
+      ctx.fillStyle = "#ffe082";
+      ctx.fillRect(x + 9, y + 24, 10, 10);
+      ctx.fillStyle = "#6d4224";
+      ctx.fillRect(x + 28, y + 25, 10, 21);
+    }
+
+    function drawSnowman(ctx, x, y) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x + 2, y + 14, 16, 14);
+      ctx.fillRect(x + 4, y + 4, 12, 11);
+      ctx.fillStyle = "#1d2233";
+      ctx.fillRect(x + 7, y + 7, 2, 2);
+      ctx.fillRect(x + 11, y + 7, 2, 2);
+      ctx.fillStyle = "#f47b20";
+      ctx.fillRect(x + 9, y + 9, 3, 2);
+    }
+
+    function drawChest(ctx, x, y, active, tick) {
+      const bob = Math.sin(tick * 0.08 + x * 0.05) * 2;
+      if (active) {
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x - 3, y - 3 + bob, 34, 28);
+      }
+      ctx.fillStyle = active ? "#f8c537" : "#c4842d";
+      ctx.fillRect(x, y + 6 + bob, 28, 16);
+      ctx.fillStyle = active ? "#ffe680" : "#e09f3e";
+      ctx.fillRect(x - 1, y + bob, 30, 7);
+      ctx.fillStyle = "#fff8dc";
+      ctx.fillRect(x + 12, y + 8 + bob, 4, 5);
+    }
+
+    function drawBigGift(ctx, x, y, tick) {
+      const pulse = Math.sin(tick * 0.09) * 2;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x + 2, y - 16 + pulse, 54, 12);
+      ctx.fillStyle = "#1d2233";
+      ctx.font = "bold 9px Rubik, sans-serif";
+      ctx.fillText("6M + NY", x + 10, y - 7 + pulse);
+
+      ctx.fillStyle = "#e63946";
+      ctx.fillRect(x + 8, y + 12 + pulse, 42, 30);
+      ctx.fillStyle = "#ff5964";
+      ctx.fillRect(x + 4, y + 4 + pulse, 50, 9);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(x + 26, y + 4 + pulse, 7, 38);
+    }
+
+    function drawCharacter(ctx, x, y, pal, a, b, step, bob, name) {
+      const m = step % 2 === 0 ? a : b;
+      const px = 3.0;
+      for (let r = 0; r < m.length; r++) {
+        for (let c = 0; c < m[r].length; c++) {
+          const ch = m[r][c];
+          if (ch === "." || !pal[ch]) continue;
+          ctx.fillStyle = pal[ch];
+          ctx.fillRect(Math.round(x + c * px), Math.round(y + r * px + bob), Math.ceil(px), Math.ceil(px));
+        }
+      }
+      ctx.font = "bold 9px Rubik, sans-serif";
+      const w = Math.max(44, Math.ceil(ctx.measureText(name).width) + 8);
+      const bx = Math.round(x + 14 - w / 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(bx, Math.round(y - 16 + bob), w, 12);
+      ctx.fillStyle = "#171c30";
+      ctx.fillText(name, bx + 4, Math.round(y - 7 + bob));
+    }
+
+    function updateZoneHud() {
+      const el = document.getElementById("hud-zone-label");
+      if (!el) return;
+      const midX = (danilX + albinaX) / 2;
+      if (midX < 380) el.textContent = "ЛЕТО — зелёные луга и солнце";
+      else if (midX < 730) el.textContent = "ОСЕНЬ — золотые листья и пруд";
+      else el.textContent = "ЗИМА — снег, ёлки и Новый год";
+    }
+
+    function tryMovePlayer(isDanil, vx, vy) {
+      const speed = 3.1;
+      const curX = isDanil ? danilX : albinaX;
+      const curY = isDanil ? danilY : albinaY;
+      const nx = Math.max(36, Math.min(MAP_W - 36, curX + vx * speed));
+      const ny = Math.max(46, Math.min(MAP_H - 46, curY + vy * speed));
+
+      if (!isWater(nx, ny)) {
+        if (isDanil) { danilX = nx; danilY = ny; }
+        else { albinaX = nx; albinaY = ny; }
+        return true;
+      }
+      if (!isWater(nx, curY)) {
+        if (isDanil) { danilX = nx; }
+        else { albinaX = nx; }
+        return true;
+      }
+      if (!isWater(curX, ny)) {
+        if (isDanil) { danilY = ny; }
+        else { albinaY = ny; }
+        return true;
+      }
+      return false;
+    }
+
+    function drawCleanPaths(ctx) {
+      ctx.strokeStyle = "#ebd2a8";
+      ctx.lineWidth = 14;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      // Этап 0 -> Этап 1 -> Этап 2 -> верхний мост (y=146) -> Этап 3 -> Этап 4 -> нижний мост (y=466) -> Этап 6 -> Этап 7 -> Этап 8
+      ctx.beginPath();
+      ctx.moveTo(130, 146);
+      ctx.lineTo(245, 225);
+      ctx.lineTo(325, 146);
+      ctx.lineTo(495, 146);
+      ctx.lineTo(555, 315);
+      ctx.lineTo(525, 466);
+      ctx.lineTo(765, 466);
+      ctx.lineTo(925, 245);
+      ctx.stroke();
+
+      // Аккуратная дорожка к северному сундуку (Этап 5) по мостику через пруд (x=655)
+      ctx.beginPath();
+      ctx.moveTo(555, 315);
+      ctx.lineTo(655, 285);
+      ctx.lineTo(655, 146);
+      ctx.stroke();
+    }
+
+    function drawBridges(ctx) {
+      BRIDGES.forEach(b => {
+        ctx.fillStyle = "#5c381c";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.fillStyle = "#b87a46";
+        if (b.axis === "h") {
+          for (let sx = b.x + 5; sx < b.x + b.w - 6; sx += 11) {
+            ctx.fillRect(sx, b.y + 4, 7, b.h - 8);
+          }
+          // Перила сверху и снизу мостика
+          ctx.fillStyle = "#ffd166";
+          ctx.fillRect(b.x, b.y, b.w, 3);
+          ctx.fillRect(b.x, b.y + b.h - 3, b.w, 3);
+        } else {
+          for (let sy = b.y + 5; sy < b.y + b.h - 6; sy += 11) {
+            ctx.fillRect(b.x + 4, sy, b.w - 8, 7);
+          }
+          ctx.fillStyle = "#ffd166";
+          ctx.fillRect(b.x, b.y, 3, b.h);
+          ctx.fillRect(b.x + b.w - 3, b.y, 3, b.h);
+        }
+      });
+    }
+
+    function renderMapCanvas() {
+      const canvas = document.getElementById("game-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      // Три чётких сезона: ЛЕТО -> ОСЕНЬ -> ЗИМА
+      ctx.fillStyle = "#b8e994";
+      ctx.fillRect(0, 0, RIVER.x, MAP_H);
+
+      ctx.fillStyle = "#f3c669";
+      ctx.fillRect(RIVER.x + RIVER.w, 0, 730 - (RIVER.x + RIVER.w), MAP_H);
+
+      ctx.fillStyle = "#e3f1fc";
+      ctx.fillRect(730, 0, MAP_W - 730, MAP_H);
+
+      // Подписи сезонов на карте
+      ctx.font = "bold 12px 'Press Start 2P', monospace";
+      ctx.fillStyle = "rgba(26, 67, 38, 0.45)";
+      ctx.fillText("ЛЕТО", 38, 32);
+      ctx.fillStyle = "rgba(112, 54, 12, 0.45)";
+      ctx.fillText("ОСЕНЬ", 495, 32);
+      ctx.fillStyle = "rgba(23, 52, 92, 0.48)";
+      ctx.fillText("ЗИМА", 870, 32);
+
+      // Ровная река
+      ctx.fillStyle = "#3a9bdc";
+      ctx.fillRect(RIVER.x, 0, RIVER.w, MAP_H);
+      ctx.fillStyle = "#90e0ef";
+      for (let i = 0; i < 11; i++) {
+        const wy = 35 + i * 54;
+        const wx = RIVER.x + 18 + Math.sin(frameTick * 0.05 + i) * 10;
+        ctx.fillRect(wx, wy, 18, 3);
+      }
+
+      // Пруд в осени
+      ctx.fillStyle = "#48bfe3";
+      ctx.beginPath();
+      ctx.ellipse(POND.cx, POND.cy, POND.rx, POND.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Тропинки и ровные мостики
+      drawCleanPaths(ctx);
+      drawBridges(ctx);
+
+      // Аккуратный декор сезонов
+      drawPine(ctx, 52, 265, 1.0, false);
+      drawPine(ctx, 185, 395, 1.1, false);
+      drawPine(ctx, 72, 470, 0.95, false);
+
+      drawAutumnTree(ctx, 475, 62, frameTick, "#e07a22");
+      drawAutumnTree(ctx, 565, 405, frameTick, "#c84b31");
+      drawAutumnTree(ctx, 745, 355, frameTick, "#e07a22");
+
+      drawPine(ctx, 775, 105, 1.0, true);
+      drawPine(ctx, 995, 115, 1.05, true);
+      drawPine(ctx, 995, 435, 1.0, true);
+      drawSnowman(ctx, 845, 155);
+      drawHouse(ctx, 885, 445, "#457b9d");
+
+      // Бабочки
+      butterflies.forEach(b => {
+        const bx = b.bx + Math.cos(frameTick * 0.035 + b.phase) * 20;
+        const by = b.by + Math.sin(frameTick * 0.05 + b.phase) * 14;
+        const wing = Math.sin(frameTick * 0.25 + b.phase) > 0 ? 4 : 2;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(bx - wing, by - 2, wing, 4);
+        ctx.fillRect(bx + 1, by - 2, wing, 4);
+      });
+
+      // Сундуки этапов и финальный подарок
+      QUESTS.forEach((q, i) => {
+        drawChest(ctx, q.x - 14, q.y - 24, i === currentIdx, frameTick);
+      });
+      drawBigGift(ctx, 965, 215, frameTick);
+
+      // Раздельное управление: Даниил (WASD), Альбина (Стрелки)
+      let dvx = 0, dvy = 0;
+      if (keysDown.has("a")) dvx -= 1;
+      if (keysDown.has("d")) dvx += 1;
+      if (keysDown.has("w")) dvy -= 1;
+      if (keysDown.has("s")) dvy += 1;
+      const dMoving = (dvx !== 0 || dvy !== 0) && tryMovePlayer(true, dvx, dvy);
+
+      let avx = 0, avy = 0;
+      if (keysDown.has("arrowleft")) avx -= 1;
+      if (keysDown.has("arrowright")) avx += 1;
+      if (keysDown.has("arrowup")) avy -= 1;
+      if (keysDown.has("arrowdown")) avy += 1;
+      const aMoving = (avx !== 0 || avy !== 0) && tryMovePlayer(false, avx, avy);
+
+      // Проверяем, дошли ли оба до следующего сундука на карте
+      const targetChestIdx = reachedChestIdx < QUESTS.length ? reachedChestIdx : -1;
+      if (targetChestIdx >= 0 && areBothNearQuest(QUESTS[targetChestIdx])) {
+        reachedChestIdx = targetChestIdx + 1;
+        currentIdx = targetChestIdx;
+        renderQuests();
+        updateStageLockUi();
+      }
+
+      if (frameTick % 8 === 0) {
+        updateZoneHud();
+        updateProximityUi();
+      }
+
+      const dStep = dMoving ? Math.floor(frameTick / 6) : Math.floor(frameTick / 22);
+      const dBob = dMoving ? (dStep % 2 === 0 ? -2 : 0) : 0;
+      const aStep = aMoving ? Math.floor(frameTick / 6) : Math.floor(frameTick / 22);
+      const aBob = aMoving ? (aStep % 2 === 0 ? -2 : 0) : 0;
+
+      drawCharacter(ctx, danilX - 14, danilY - 18, DANIL_PAL, BOY_A, BOY_B, dStep, dBob, "Даниил");
+      drawCharacter(ctx, albinaX - 14, albinaY - 18, ALBINA_PAL, GIRL_A, GIRL_B, aStep, aBob, "Альбина");
+
+      // Снежинки в зимней зоне
+      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+      mapFlakes.forEach(f => {
+        ctx.fillRect(Math.round(f.x), Math.round(f.y), f.r, f.r);
+        f.y += f.s;
+        f.x += Math.sin(frameTick * 0.02 + f.y * 0.02) * 0.4;
+        if (f.y > MAP_H) {
+          f.y = -4;
+          f.x = 735 + ((f.x + 83) % 330);
+        }
+      });
+
+      frameTick++;
+      requestAnimationFrame(renderMapCanvas);
+    }
+
+    document.getElementById("game-canvas").addEventListener("click", (e) => {
+      initBgm();
+      const rect = e.target.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) * (e.target.width / rect.width);
+      const cy = (e.clientY - rect.top) * (e.target.height / rect.height);
+
+      if (cx >= 960 && cx <= 1025 && cy >= 205 && cy <= 265) {
+        giftUnlocked = true;
+        showView("heart");
+        return;
+      }
+
+      let hitIdx = -1;
+      QUESTS.forEach((q, i) => {
+        if (Math.hypot(cx - q.x, cy - (q.y - 10)) < 32) {
+          hitIdx = i;
+        }
+      });
+
+      if (hitIdx >= 0) {
+        currentIdx = hitIdx;
+        renderQuests();
+        if (areBothNearQuest(QUESTS[hitIdx])) {
+          openFunnyMiniGame(hitIdx);
+        } else {
+          const pill = document.getElementById("chest-proximity-pill");
+          if (pill) {
+            pill.textContent = "Дойдите вдвоём к этому сундуку (Даниил: WASD, Альбина: Стрелки)";
+            pill.className = "status-pill wait";
+          }
+        }
+      }
+    });
+
+    function buildWaveTrack() {
+      const track = document.getElementById("wave-track");
+      if (!track) return;
+      track.innerHTML = "";
+      for (let i = 0; i < 44; i++) {
+        const b = document.createElement("div");
+        b.className = "wbar" + (i < 10 ? " played" : "");
+        b.style.height = (6 + ((i * 7) % 18)) + "px";
+        track.appendChild(b);
+      }
+    }
+
+    function openFinalView() {
+      muteBgm();
+      showView("final");
+      document.getElementById("final-letter-flow").textContent = FINAL_LETTER;
+      restartFinalAudio();
+    }
+
+    const finalAudio = document.getElementById("final-audio");
+    let songInterval = null;
+
+    function restartFinalAudio() {
+      clearInterval(songInterval);
+      const btn = document.getElementById("final-audio-btn");
+      const playFrom12 = () => {
+        try {
+          finalAudio.currentTime = SONG_START;
+          finalAudio.play().then(() => {
+            if (btn) btn.textContent = "❚❚ ТРЕК (0:12)";
+          }).catch(() => {
+            if (btn) btn.textContent = "▶ ТРЕК (0:12)";
+          });
+        } catch (e) {}
+      };
+      if (finalAudio.readyState >= 1) {
+        playFrom12();
+      } else {
+        finalAudio.addEventListener("loadedmetadata", playFrom12, { once: true });
+        finalAudio.load();
+      }
+      songInterval = setInterval(() => {
+        if (!finalAudio.paused && finalAudio.currentTime >= SONG_END) {
+          finalAudio.currentTime = SONG_START;
+        }
+      }, 200);
+    }
+
+    function toggleFinalAudio() {
+      muteBgm();
+      const btn = document.getElementById("final-audio-btn");
+      if (finalAudio.paused) {
+        if (finalAudio.currentTime < SONG_START || finalAudio.currentTime >= SONG_END) {
+          finalAudio.currentTime = SONG_START;
+        }
+        finalAudio.play().then(() => {
+          if (btn) btn.textContent = "❚❚ ТРЕК (0:12)";
+        }).catch(() => {});
+      } else {
+        finalAudio.pause();
+        if (btn) btn.textContent = "▶ ТРЕК (0:12)";
+      }
+    }
+
+    function stopFinalAudio() {
+      clearInterval(songInterval);
+      finalAudio.pause();
+      const btn = document.getElementById("final-audio-btn");
+      if (btn) btn.textContent = "▶ ТРЕК (0:12)";
+    }
+
+    let audioCtx = null;
+    let bgmOn = true;
+    let bgmLoop = null;
+    let notePos = 0;
+    const MELODY = [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 392.00];
+
+    function initBgm() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended" && bgmOn) {
+        audioCtx.resume();
+      }
+      if (bgmOn && !bgmLoop) {
+        bgmLoop = setInterval(() => {
+          if (!bgmOn || !audioCtx || audioCtx.state !== "running") return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = MELODY[notePos % MELODY.length];
+          notePos++;
+          const now = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.02, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        }, 480);
+      }
+    }
+
+    function toggleBgm() {
+      bgmOn = !bgmOn;
+      document.getElementById("bgm-btn").textContent = bgmOn ? "8-BIT: ВКЛ" : "8-BIT: ВЫКЛ";
+      if (bgmOn) initBgm();
+      else muteBgm();
+    }
+
+    function muteBgm() {
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend();
+      }
+    }
+
+    const snowCanvas = document.getElementById("snow-canvas");
+    const snowCtx = snowCanvas.getContext("2d");
+    let flakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeSnow();
+      flakes = Array.from({ length: 60 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.5 + 1.5,
+        s: Math.random() * 0.9 + 0.35,
+        d: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function loopSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCtx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      flakes.forEach(p => {
+        snowCtx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.r), Math.ceil(p.r));
+        p.y += p.s;
+        p.x += p.d;
+        if (p.y > snowCanvas.height) {
+          p.y = -6;
+          p.x = Math.random() * snowCanvas.width;
+        }
+        if (p.x > snowCanvas.width) p.x = 0;
+        if (p.x < 0) p.x = snowCanvas.width;
+      });
+      requestAnimationFrame(loopSnow);
+    }
+
+    window.addEventListener("resize", resizeSnow);
+    initSnow();
+    loopSnow();
+    buildWaveTrack();
+    renderQuests();
+    renderMapCanvas();
+  </script>
+</body>
+</html>
